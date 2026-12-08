@@ -1,0 +1,1 @@
+"""Smart tomato agriculture project."""

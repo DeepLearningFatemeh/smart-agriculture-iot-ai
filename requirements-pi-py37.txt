@@ -1,0 +1,10 @@
+# Raspberry Pi 4 / Raspbian Buster / system Python 3.7.3
+# OpenCV 4.2.x should be built from source on Pi if cv2.dnn is required.
+numpy==1.18.1
+smbus2==0.3.0
+pyserial==3.4
+pynmea2==1.18.0
+Adafruit_DHT==1.4.0
+paho-mqtt==1.5.0
+# picamera 1.13: install the Buster package with apt (python3-picamera),
+# rather than installing a duplicate pip package into the system interpreter.

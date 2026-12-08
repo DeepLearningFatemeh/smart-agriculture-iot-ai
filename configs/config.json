@@ -1,0 +1,69 @@
+{
+  "camera": {
+    "backend": "picamera",
+    "width": 1280,
+    "height": 720,
+    "device": 0,
+    "warmup_seconds": 2.0
+  },
+  "detector": {
+    "cfg": "darknet/yolov3-tiny-tomato.cfg",
+    "weights": "weights/yolov3-tiny-tomato_best.weights",
+    "names": "classes/obj.names",
+    "input_size": 416,
+    "confidence_threshold": 0.25,
+    "nms_threshold": 0.45
+  },
+  "sensors": {
+    "enable_dht22": true,
+    "dht_pin_bcm": 4,
+    "enable_ads1115": true,
+    "ads_address": 72,
+    "soil_channel": 0,
+    "soil_dry_raw": 25000,
+    "soil_wet_raw": 12000,
+    "enable_bh1750": true,
+    "bh1750_address": 35,
+    "enable_gps": true,
+    "gps_device": "/dev/serial0",
+    "gps_baud": 9600,
+    "i2c_bus": 1
+  },
+  "water_stress_cnn": {
+    "enabled": false,
+    "model_path": "weights/water_stress_mobilenetv2.tflite",
+    "threshold": 0.75,
+    "labels": [
+      "healthy",
+      "water_stressed"
+    ]
+  },
+  "decision": {
+    "class_confidence_thresholds": {
+      "aphid": 0.4,
+      "whitefly": 0.4,
+      "caterpillar": 0.4
+    },
+    "min_detections_for_review": 1,
+    "require_gps_fix_for_geo_review": false,
+    "max_hdop_for_geo_review": 5.0,
+    "soil_stress_threshold_pct": 20.0
+  },
+  "runtime": {
+    "capture_interval_seconds": 5.0,
+    "save_all_frames": false,
+    "save_frames_with_detections": true,
+    "images_dir": "runs/images",
+    "events_jsonl": "runs/events.jsonl",
+    "events_csv": "runs/events.csv",
+    "spray_review_csv": "runs/spray_review.csv",
+    "annotated_dir": "runs/annotated"
+  },
+  "mqtt": {
+    "enabled": false,
+    "host": "127.0.0.1",
+    "port": 1883,
+    "topic": "smart-agriculture/tomato/events",
+    "client_id": "raspberry-pi4-tomato"
+  }
+}

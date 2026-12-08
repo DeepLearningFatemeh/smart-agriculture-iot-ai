@@ -1,0 +1,19 @@
+Historical compatibility baseline (not proof of the user's exact original versions)
+
+PC training system: Ubuntu 18.04 LTS, Python 3.7.6 (Python 3.7.7 available from 2020-03-10)
+Raspberry Pi OS: Raspbian Buster, system Python 3.7.3
+Detection framework: AlexeyAB Darknet (2020-era checkout), YOLOv3-Tiny
+Detection input: 416x416
+OpenCV: 4.2.0.32 (PC wheel); build OpenCV 4.2.0 from source on Raspberry Pi for cv2.dnn
+Optional plant-stress/yield ML: TensorFlow 2.1.0 / Keras included in TensorFlow
+Training GPU: NVIDIA GTX 1660 Super 6GB (per the supplied project technical README)
+GPU stack: CUDA 10.1 + cuDNN 7.6 (verify exact NVIDIA driver / compiler compatibility before installation)
+Raspberry Pi inference: CPU, 4GB Pi 4 Model B
+Camera: Raspberry Pi Camera Module V2 (Sony IMX219), CSI, legacy picamera 1.13
+Sensors: DHT22/AM2302, capacitive soil-moisture sensor v1.2, ADS1115, BH1750, NEO-6M
+Python Pi packages: smbus2 0.3.0, pyserial 3.4, pynmea2 1.18.0, Adafruit_DHT 1.4.0
+
+The supplied project document says Python 3, OpenCV, Darknet, Raspbian Buster, CPU inference on Pi,
+GTX 1660 Super 6GB / Ubuntu 18.04 / 16GB RAM / Core i5 gen 9 class PC. It does NOT give exact
+Python/OpenCV/Darknet commit/package patch versions. The pins above are a historically plausible,
+coherent 2020 reconstruction, not recovered facts from the original machine.

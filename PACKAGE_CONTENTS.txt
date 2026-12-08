@@ -1,0 +1,19 @@
+Project: Tomato smart agriculture reconstruction, Python 3.7 / 2020-era baseline
+
+Classes: aphid, whitefly, caterpillar
+Dataset target: TomatoPest-3 custom target, 3000 images (2100 train / 450 val / 450 test)
+YOLO: YOLOv3-Tiny, 416x416, classes=3, filters=24 in both detection heads
+Training framework: AlexeyAB Darknet (external source tree required)
+Pi inference: OpenCV DNN CPU path; OpenCV ARM build with dnn required
+
+Key directories:
+  app/                 Raspberry Pi application
+  tools/               image collection, dataset validation, cfg generation, training helpers
+  training_pc/         optional water-stress CNN and yield LSTM training
+  classes/             obj.names (class IDs in order)
+  configs/             runtime hardware and detector configuration
+  requirements-*.txt   pinned 2020-era Python package baselines
+  docs/                version notes and cfg baseline
+
+Not included: actual dataset, Darknet source tree, pretrained/full model weights, custom trained weights,
+physical hardware, or calibrated soil-moisture constants. See README_FA.md for installation and usage.
